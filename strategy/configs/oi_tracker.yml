@@ -1,0 +1,11 @@
+default:
+  # NIFTY Index Symbol for price tracking
+  index_symbol: "NSE:NIFTY 50"
+
+  # Option series identifier (e.g., NIFTYYYYMMDD)
+  # This is not strictly used by the OI tracker to find strikes,
+  # but it is good practice to define the target context.
+  symbol_initials: "NIFTY"
+
+  # Exchange for trading
+  exchange: "NFO"
