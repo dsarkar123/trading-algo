@@ -245,6 +245,16 @@ class ZerodhaBroker(BrokerBase):
     def get_instruments(self):
         return self.instruments_df
     
+    def get_historical_data(self, instrument_token, from_date, to_date, interval, oi=False):
+        """
+        Wrapper for the Kite Connect historical_data method.
+        """
+        try:
+            return self.kite.historical_data(instrument_token, from_date, to_date, interval, oi=oi)
+        except Exception as e:
+            logger.error(f"Failed to get historical data for {instrument_token}: {e}")
+            return []
+
     def connect_websocket(self):
         self.kite_ws.on_ticks = self.on_ticks
         self.kite_ws.on_connect = self.on_connect

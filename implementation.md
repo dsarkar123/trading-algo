@@ -23,7 +23,13 @@ Replace the placeholder values with your actual Zerodha Kite Connect credentials
 
 ### Configure the Strategy
 
-The settings for the OI Tracker are located in `strategy/configs/oi_tracker.yml`. You can modify this file to change the Nifty symbol or the exchange if needed. The default configuration is set up for NIFTY 50 on the NSE.
+The settings for the OI Tracker are located in `strategy/configs/oi_tracker.yml`. You can modify this file to change various parameters, including:
+- `index_symbol`: The Nifty symbol to track.
+- `strike_difference`: The difference between consecutive strike prices.
+- `strikes_to_track`: The number of strikes to display (ATM, ITM, OTM).
+- `time_intervals`: The time intervals (in minutes) for which to calculate OI changes.
+- `color_thresholds`: The percentage change thresholds for color-coding the output.
+- `alert_threshold_percentage`: The percentage of colored cells in a table that will trigger an alert.
 
 ### Install Dependencies
 
@@ -43,6 +49,12 @@ Navigate to the root directory of the project and execute the following command:
 
 ```sh
 python strategy/oi_tracker.py
+```
+
+You can also specify a custom configuration file using the `--config-file` argument:
+
+```sh
+python strategy/oi_tracker.py --config-file path/to/your/config.yml
 ```
 
 The program will start, and you will see the live OI and Nifty data tables printed in your console, updating every minute.
